@@ -3,7 +3,7 @@ import Sidebar from '../components/Sidebar';
 
 export const metadata = {
     title: 'DataPilot Dashboard',
-    description: 'Control your Android device locally',
+    description: 'Advanced Android Device Management Platform',
 };
 
 export default function RootLayout({ children }) {

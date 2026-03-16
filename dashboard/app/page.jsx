@@ -22,9 +22,9 @@ export default function Dashboard() {
 
     useEffect(() => {
         setMounted(true);
-        // Mock WebSocket connection
-        const socket = io('http://localhost:5000', {
-            query: { token: 'mock-token-from-auth' }
+        // Initialize WebSocket connection
+        const socket = io(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000', {
+            query: { token: 'device-auth-token-secure' }
         });
 
         socket.on('dashboard_update_123', (data) => {
