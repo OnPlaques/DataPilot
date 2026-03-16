@@ -1,0 +1,53 @@
+package com.datapilot.services
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Intent
+import android.os.Build
+import android.os.IBinder
+import androidx.core.app.NotificationCompat
+import com.datapilot.core.constants.AppConstants
+import android.util.Log
+
+class MonitorService : Service() {
+
+    override fun onCreate() {
+        super.onCreate()
+        Log.d("MonitorService", "Service created")
+        createNotificationChannel()
+        startForeground(AppConstants.FOREGROUND_NOTIFICATION_ID, buildNotification())
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Log.d("MonitorService", "Service started")
+        // Initialize background loops (e.g. SyncManager, WebSocket)
+        return START_STICKY
+    }
+
+    override fun onBind(intent: Intent?): IBinder? {
+        return null // We don't provide binding
+    }
+
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val serviceChannel = NotificationChannel(
+                AppConstants.FOREGROUND_CHANNEL_ID,
+                "Monitor Service Channel",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            val manager = getSystemService(NotificationManager::class.java)
+            manager?.createNotificationChannel(serviceChannel)
+        }
+    }
+
+    private fun buildNotification(): Notification {
+        return NotificationCompat.Builder(this, AppConstants.FOREGROUND_CHANNEL_ID)
+            .setContentTitle("DataPilot Service")
+            .setContentText("Monitoring system events and syncing data...")
+            // .setSmallIcon(R.drawable.ic_service_icon) // Needs real drawable in project
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .build()
+    }
+}
